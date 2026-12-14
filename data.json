@@ -581,8 +581,53 @@
     }
    ],
    "updatedAt": "2026-12-12T12:00:00.000Z"
+  },
+  {
+   "id": "pmj2bel01",
+   "direccion": "Belzu 2769",
+   "localidad": "Olivos",
+   "estado": "Refuerzo",
+   "comprador": "Nicolás Lubinski y Cecilia Biancotti",
+   "vendedor": "Achaval Cornejo",
+   "telComprador": "",
+   "telVendedor": "",
+   "ofertaCompra": "",
+   "contraoferta": "",
+   "valorAcordado": "",
+   "valorEscrituracion": "300000",
+   "formaPago": "",
+   "fechaEntrega": "",
+   "requisitosComprador": "",
+   "requisitosVendedor": "",
+   "condicionesEspeciales": "",
+   "reservaFecha": "",
+   "reservaVence": "",
+   "reservaMonto": "",
+   "refuerzos": [
+    {
+     "fecha": "",
+     "monto": "",
+     "pagado": true
+    }
+   ],
+   "boletoFecha": "",
+   "escrituraFecha": "2027-01-15",
+   "dominioPedido": true,
+   "dominioFecha": "",
+   "dominioRecibido": false,
+   "inhibicionPedido": true,
+   "inhibicionFecha": "",
+   "inhibicionRecibido": false,
+   "seguimiento": [
+    {
+     "fecha": "2026-12-14",
+     "parte": "sistema",
+     "nota": "Alta por audio de Santiago: compran Nicolás Lubinski y Cecilia Biancotti a Achaval Cornejo. Ya reservada, refuerzo realizado (fecha y monto a completar). Informes de dominio e inhibición pedidos (pendientes de recibir). Firma a priori el 15 de enero. Escrituración por USD 300.000 (valor acordado a confirmar)."
+    }
+   ],
+   "updatedAt": "2026-12-14T12:00:00.000Z"
   }
  ],
- "updatedAt": "2026-12-12T12:00:00.000Z",
+ "updatedAt": "2026-12-14T12:00:00.000Z",
  "_nota": "Este archivo lo mantiene Claude a partir de tus audios; el navegador lo lee al abrir la página."
 }
