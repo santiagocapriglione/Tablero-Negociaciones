@@ -566,7 +566,7 @@
    "reservaMonto": "",
    "refuerzos": [
     {
-     "fecha": "2026-12-17",
+     "fecha": "",
      "monto": "",
      "pagado": false
     }
@@ -604,9 +604,14 @@
      "fecha": "2026-12-14",
      "parte": "vendedor",
      "nota": "Reserva aceptada y conformada por las partes."
+    },
+    {
+     "fecha": "2026-12-14",
+     "parte": "sistema",
+     "nota": "Se quita el vencimiento del 17/12 del refuerzo: ya no corre plazo (reserva aceptada y conformada). Refuerzo sigue pendiente, sin fecha."
     }
    ],
-   "updatedAt": "2026-12-14T18:00:00.000Z"
+   "updatedAt": "2026-12-14T19:00:00.000Z"
   },
   {
    "id": "pmj2bel01",
@@ -664,6 +669,6 @@
    "updatedAt": "2026-12-14T16:00:00.000Z"
   }
  ],
- "updatedAt": "2026-12-14T18:00:00.000Z",
+ "updatedAt": "2026-12-14T19:00:00.000Z",
  "_nota": "Este archivo lo mantiene Claude a partir de tus audios; el navegador lo lee al abrir la página."
 }
