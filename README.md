@@ -10,6 +10,19 @@ Tablero online de seguimiento y negociación de propiedades, con el diseño de l
 - **Vencimientos**: panel superior con reservas, refuerzos, boletos, escrituras y entregas que vencen en los próximos 14 días (rojo ≤3 días o vencido, ámbar ≤7). Calculado por el propio navegador: costo cero.
 - **Estadísticas de negociación**: activas, escrituradas, % promedio entre oferta inicial y cierre, alertas abiertas.
 
+## Equipo (nuevo)
+
+- **Mis operaciones / Equipo**: dos pestañas (abajo en el celular). En Equipo hay una tarjeta por agente con activas, reservas, volumen y vencimientos; tocándola se filtra.
+- **Embudo visual** por etapa (Negociación → Reserva → Refuerzo → Boleto → Escritura) con cantidad y USD; vista **Tarjetas** o **Kanban**.
+- Cada operación tiene **agente a cargo** y **honorarios estimados**.
+
+## Excel para la reunión de equipo
+
+1. **⬇ Excel** (en el celu: menú ⋯) baja todas las operaciones del equipo.
+2. En la reunión cada uno actualiza sus filas; lo nuevo va en la columna **NOVEDAD REUNIÓN**. Filas nuevas = operaciones nuevas (ID vacío).
+3. **⬆ Excel** lo carga en el tablero y muestra un resumen de lo que cambió.
+4. Para que quede online para todos, mandale el Excel a Claude y lo sube a `data.json`.
+
 ## Cómo actualizar desde el celular (audio)
 
 1. Después de hablar con un cliente, mandale a Claude un audio o mensaje: *"Riobamba 1234: el vendedor contraofertó 188, acepta esperar el crédito, quiere quedarse hasta fin de julio"*.

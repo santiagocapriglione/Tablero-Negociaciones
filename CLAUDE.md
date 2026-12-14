@@ -20,6 +20,19 @@ App estática (index.html + data.json) hosteada en GitHub Pages:
    - a partir de Reservada, si no está pedido el informe de Dominio o el de Inhibición → avisar. Si está en Boleto y no llegaron ambos → avisar que no debería firmarse sin esos informes.
 5. Confirmarle en 2-3 líneas qué se registró. Si el repo git está inicializado en esta carpeta, commitear y pushear para que el tablero online se actualice; si no, recordarle subir `data.json`.
 
+## Equipo y agentes (desde dic-2026)
+
+- Cada operación tiene `agente` (quién la lleva) y `honorarios` (USD estimados). El root tiene `equipo` (lista de agentes) y `yo` ("Santiago").
+- Pestaña **Mis operaciones** = `agente === yo`. Pestaña **Equipo** = todas, filtrables por agente.
+- Si Santiago habla de una operación de otro agente ("la de Yamila en Juramento…"), cargarla con ese `agente`. Si no dice de quién es, es de Santiago.
+
+## Excel de la reunión de equipo (lunes)
+
+- La app baja `Operaciones_Houghton_<fecha>.xlsx` (hojas Operaciones, Resumen por agente, Seguimiento, Instrucciones) y lo vuelve a subir con "⬆ Excel". En el repo queda `operaciones.xlsx` como copia de referencia.
+- Columna `ID` une cada fila con `data.json` (si viene vacía y no coincide la dirección → operación nueva). Columnas "solo lectura" se ignoran.
+- Columna `NOVEDAD REUNIÓN` → agregar a `seguimiento` `{fecha: hoy, parte: "sistema", nota: "Reunión de equipo: …"}`.
+- Cuando Santiago mande el Excel: aplicar los cambios a `data.json` con esa misma lógica (fechas dd/mm/aaaa → YYYY-MM-DD; Dominio/Inhibición: No pedido / Pedido / Recibido), actualizar `updatedAt`, regenerar `operaciones.xlsx`, commitear y pushear. Resumirle qué cambió por agente y los vencimientos ≤7 días.
+
 ## Verificación de documentos en Dropbox
 
 Los documentos de cada propiedad están en:
@@ -41,7 +54,7 @@ Cuando pida análisis: usar el histórico de `seguimiento` + valores de todas la
 
 ```json
 {
- "id": "p...", "direccion": "", "localidad": "", "estado": "En negociación|Reservada|Refuerzo|Boleto|Escriturada|Caída",
+ "id": "p...", "agente": "Santiago", "honorarios": "", "direccion": "", "localidad": "", "estado": "En negociación|Reservada|Refuerzo|Boleto|Escriturada|Caída",
  "comprador": "", "vendedor": "", "telComprador": "", "telVendedor": "",
  "ofertaCompra": "", "contraoferta": "", "valorAcordado": "", "valorEscrituracion": "",
  "formaPago": "", "fechaEntrega": "YYYY-MM-DD",
