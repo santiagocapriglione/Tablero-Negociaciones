@@ -599,9 +599,14 @@
      "fecha": "2026-12-14",
      "parte": "comprador",
      "nota": "Refuerzo a abonar dentro de 72 hs hábiles desde hoy: vence el jueves 17/12/2026 (monto a definir)."
+    },
+    {
+     "fecha": "2026-12-14",
+     "parte": "vendedor",
+     "nota": "Reserva aceptada y conformada por las partes."
     }
    ],
-   "updatedAt": "2026-12-14T17:00:00.000Z"
+   "updatedAt": "2026-12-14T18:00:00.000Z"
   },
   {
    "id": "pmj2bel01",
@@ -659,6 +664,6 @@
    "updatedAt": "2026-12-14T16:00:00.000Z"
   }
  ],
- "updatedAt": "2026-12-14T17:00:00.000Z",
+ "updatedAt": "2026-12-14T18:00:00.000Z",
  "_nota": "Este archivo lo mantiene Claude a partir de tus audios; el navegador lo lee al abrir la página."
 }
