@@ -412,7 +412,7 @@ body{font-family:var(--bf);background:#DEDAD5;min-height:100vh;color:var(--dk);}
 const LS_KEY='tableroHoughton_v1';
 const ESTADOS=['En negociación','Reservada','Refuerzo','Boleto','Escriturada','Caída'];
 const stClass=e=>({'En negociación':'st-negociacion','Reservada':'st-reservada','Refuerzo':'st-refuerzo','Boleto':'st-boleto','Escriturada':'st-escriturada','Caída':'st-caida'})[e]||'st-negociacion';
-const EQUIPO_DEF=['Santiago','Yamila','Eliana','Dina','Flor'];
+const EQUIPO_DEF=['Santiago','Bauti','Adrián','Maxi','Laura','Flor'];
 let DB={props:[],equipo:EQUIPO_DEF.slice(),yo:'Santiago',updatedAt:null};
 let filtEstado='__activas__';
 let tab=lsGet('tn_tab')||'mias';          // 'mias' | 'equipo'
@@ -481,7 +481,7 @@ function mergeDB(remote){
     else if((rp.updatedAt||'')>(lp.updatedAt||'')){ map[rp.id]=rp; }
   });
   DB.props=Object.values(map);
-  (remote.equipo||[]).forEach(n=>{ if(n&&!(DB.equipo||[]).includes(n)) (DB.equipo=DB.equipo||[]).push(n); });
+  if(Array.isArray(remote.equipo)&&remote.equipo.length&&(remote.equipoAt||'')>=(DB.equipoAt||'')){ DB.equipo=remote.equipo.slice(); DB.equipoAt=remote.equipoAt||''; }
   if(remote.yo&&!DB.yo) DB.yo=remote.yo;
   normDB(); persist();
 }
@@ -584,7 +584,7 @@ function editEquipo(){
   const r=prompt('Nombres del equipo, separados por coma.\nEl primero que coincida con tu nombre es "Mis operaciones".',DB.equipo.join(', '));
   if(r==null)return;
   const arr=r.split(',').map(x=>x.trim()).filter(Boolean); if(!arr.length)return;
-  DB.equipo=arr; normDB(); persist(); render(); toast('Equipo actualizado ✓');
+  DB.equipo=arr; DB.equipoAt=new Date().toISOString(); normDB(); persist(); render(); toast('Equipo actualizado ✓');
 }
 function renderAlertas(L){
   const el=document.getElementById('alert-panel');

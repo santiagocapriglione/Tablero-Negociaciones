@@ -22,9 +22,9 @@ App estática (index.html + data.json) hosteada en GitHub Pages:
 
 ## Equipo y agentes (desde dic-2026)
 
-- Cada operación tiene `agente` (quién la lleva) y `honorarios` (USD estimados). El root tiene `equipo` (lista de agentes) y `yo` ("Santiago").
+- Cada operación tiene `agente` (quién la lleva) y `honorarios` (USD estimados). El root tiene `equipo` (lista de agentes: Santiago, Bauti, Adrián, Maxi, Laura, Flor; si cambia, actualizar también `equipoAt`) y `yo` ("Santiago").
 - Pestaña **Mis operaciones** = `agente === yo`. Pestaña **Equipo** = todas, filtrables por agente.
-- Si Santiago habla de una operación de otro agente ("la de Yamila en Juramento…"), cargarla con ese `agente`. Si no dice de quién es, es de Santiago.
+- Si Santiago habla de una operación de otro agente ("la de Bauti en Juramento…"), cargarla con ese `agente`. Si no dice de quién es, es de Santiago.
 
 ## Excel de la reunión de equipo (lunes)
 
