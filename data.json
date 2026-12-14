@@ -609,7 +609,7 @@
    "telVendedor": "",
    "ofertaCompra": "",
    "contraoferta": "",
-   "valorAcordado": "",
+   "valorAcordado": "350000",
    "valorEscrituracion": "300000",
    "formaPago": "",
    "fechaEntrega": "",
@@ -622,7 +622,7 @@
    "refuerzos": [
     {
      "fecha": "",
-     "monto": "",
+     "monto": "15000",
      "pagado": true
     }
    ],
@@ -644,11 +644,16 @@
      "fecha": "2026-12-14",
      "parte": "sistema",
      "nota": "Llegaron los informes de dominio e inhibición."
+    },
+    {
+     "fecha": "2026-12-14",
+     "parte": "sistema",
+     "nota": "Valor acordado USD 350.000. Refuerzo realizado por USD 15.000. Escrituración por USD 300.000 (~86% del acordado)."
     }
    ],
-   "updatedAt": "2026-12-14T14:00:00.000Z"
+   "updatedAt": "2026-12-14T16:00:00.000Z"
   }
  ],
- "updatedAt": "2026-12-14T15:00:00.000Z",
+ "updatedAt": "2026-12-14T16:00:00.000Z",
  "_nota": "Este archivo lo mantiene Claude a partir de tus audios; el navegador lo lee al abrir la página."
 }
