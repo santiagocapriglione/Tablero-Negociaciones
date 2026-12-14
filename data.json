@@ -625,20 +625,25 @@
    "escrituraFecha": "2027-01-15",
    "dominioPedido": true,
    "dominioFecha": "",
-   "dominioRecibido": false,
+   "dominioRecibido": true,
    "inhibicionPedido": true,
    "inhibicionFecha": "",
-   "inhibicionRecibido": false,
+   "inhibicionRecibido": true,
    "seguimiento": [
     {
      "fecha": "2026-12-14",
      "parte": "sistema",
      "nota": "Alta por audio de Santiago: compran Nicolás Lubinski y Cecilia Biancotti a Achaval Cornejo. Ya reservada, refuerzo realizado (fecha y monto a completar). Informes de dominio e inhibición pedidos (pendientes de recibir). Firma a priori el 15 de enero. Escrituración por USD 300.000 (valor acordado a confirmar)."
+    },
+    {
+     "fecha": "2026-12-14",
+     "parte": "sistema",
+     "nota": "Llegaron los informes de dominio e inhibición."
     }
    ],
-   "updatedAt": "2026-12-14T12:00:00.000Z"
+   "updatedAt": "2026-12-14T14:00:00.000Z"
   }
  ],
- "updatedAt": "2026-12-14T13:00:00.000Z",
+ "updatedAt": "2026-12-14T14:00:00.000Z",
  "_nota": "Este archivo lo mantiene Claude a partir de tus audios; el navegador lo lee al abrir la página."
 }
