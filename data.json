@@ -549,7 +549,7 @@
    "localidad": "",
    "estado": "Reservada",
    "comprador": "Paula de Dios",
-   "vendedor": "",
+   "vendedor": "Julio Lin",
    "telComprador": "+5491157743378",
    "telVendedor": "",
    "ofertaCompra": "570000",
@@ -589,9 +589,14 @@
      "fecha": "2026-12-14",
      "parte": "sistema",
      "nota": "Operación reservada. Informes de dominio e inhibición pedidos. Falta hacer el refuerzo (fecha y monto a definir). Hay que ir a ver la camioneta (Hilux) que ingresa en parte de pago. Valor final USD 570.000 + camioneta valuada en USD 59.000. Escrituración en torno al 60% (~USD 342.000)."
+    },
+    {
+     "fecha": "2026-12-14",
+     "parte": "sistema",
+     "nota": "Partes confirmadas: vendedor Julio Lin, compradora Paula de Dios."
     }
    ],
-   "updatedAt": "2026-12-14T13:00:00.000Z"
+   "updatedAt": "2026-12-14T15:00:00.000Z"
   },
   {
    "id": "pmj2bel01",
@@ -644,6 +649,6 @@
    "updatedAt": "2026-12-14T14:00:00.000Z"
   }
  ],
- "updatedAt": "2026-12-14T14:00:00.000Z",
+ "updatedAt": "2026-12-14T15:00:00.000Z",
  "_nota": "Este archivo lo mantiene Claude a partir de tus audios; el navegador lo lee al abrir la página."
 }
