@@ -547,7 +547,7 @@
    "id": "pn_libertad2860",
    "direccion": "Libertad 2860",
    "localidad": "",
-   "estado": "En negociación",
+   "estado": "Reservada",
    "comprador": "Paula de Dios",
    "vendedor": "",
    "telComprador": "+5491157743378",
@@ -555,32 +555,43 @@
    "ofertaCompra": "570000",
    "contraoferta": "",
    "valorAcordado": "570000",
-   "valorEscrituracion": "",
+   "valorEscrituracion": "342000",
    "formaPago": "USD 570.000 + camioneta Toyota Hilux 2025 (23.500 km) tomada en USD 59.000 (total equivalente ≈ USD 629.000).",
    "fechaEntrega": "",
    "requisitosComprador": "",
    "requisitosVendedor": "Cédula catastral: llegaría recién sobre la fecha de firma (punto crítico).",
-   "condicionesEspeciales": "Oferta aceptada. Escrituración por el 60-70% del valor de la propiedad como máximo (valor a definir). Escribana: María Luz Casasa. Firma tope 25/01/2027; idea de firma 20/01/2027. Evaluar firmar boleto por el tema de la cédula catastral. Compradora invierte (oferente).",
+   "condicionesEspeciales": "Oferta aceptada. Escrituración por el 60-70% del valor de la propiedad como máximo (valor a definir). Escribana: María Luz Casasa. Firma tope 25/01/2027; idea de firma 20/01/2027. Evaluar firmar boleto por el tema de la cédula catastral. Compradora invierte (oferente). Camioneta: pendiente ir a verla/inspeccionarla antes de recibirla en parte de pago. Escrituración en torno al 60% (~USD 342.000, a confirmar).",
    "reservaFecha": "",
    "reservaVence": "",
    "reservaMonto": "",
-   "refuerzos": [],
+   "refuerzos": [
+    {
+     "fecha": "",
+     "monto": "",
+     "pagado": false
+    }
+   ],
    "boletoFecha": "",
    "escrituraFecha": "2027-01-20",
-   "dominioPedido": false,
-   "dominioFecha": "",
+   "dominioPedido": true,
+   "dominioFecha": "2026-12-14",
    "dominioRecibido": false,
-   "inhibicionPedido": false,
-   "inhibicionFecha": "",
+   "inhibicionPedido": true,
+   "inhibicionFecha": "2026-12-14",
    "inhibicionRecibido": false,
    "seguimiento": [
     {
      "fecha": "2026-12-12",
      "parte": "sistema",
      "nota": "Operación nueva (pasada desde Tablero de Visitas/Contactos). Oferta aceptada: USD 570.000 + Hilux 2025 (23.500 km) tasada en USD 59.000. Firma tope 25/01/2027, idea 20/01/2027. Escrituración por 60-70% del valor como máximo. Escribana María Luz Casasa. Cédula catastral llegaría sobre la fecha: ver posibilidad de boleto."
+    },
+    {
+     "fecha": "2026-12-14",
+     "parte": "sistema",
+     "nota": "Operación reservada. Informes de dominio e inhibición pedidos. Falta hacer el refuerzo (fecha y monto a definir). Hay que ir a ver la camioneta (Hilux) que ingresa en parte de pago. Valor final USD 570.000 + camioneta valuada en USD 59.000. Escrituración en torno al 60% (~USD 342.000)."
     }
    ],
-   "updatedAt": "2026-12-12T12:00:00.000Z"
+   "updatedAt": "2026-12-14T13:00:00.000Z"
   },
   {
    "id": "pmj2bel01",
@@ -628,6 +639,6 @@
    "updatedAt": "2026-12-14T12:00:00.000Z"
   }
  ],
- "updatedAt": "2026-12-14T12:00:00.000Z",
+ "updatedAt": "2026-12-14T13:00:00.000Z",
  "_nota": "Este archivo lo mantiene Claude a partir de tus audios; el navegador lo lee al abrir la página."
 }
