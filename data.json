@@ -603,9 +603,48 @@
    "updatedAt": "2026-12-12T12:00:00.000Z",
    "agente": "Santiago",
    "honorarios": ""
+  },
+  {
+   "id": "pn_aberastain2175",
+   "direccion": "Aberastain 2175",
+   "localidad": "La Reja",
+   "estado": "En negociación",
+   "comprador": "",
+   "vendedor": "",
+   "telComprador": "",
+   "telVendedor": "",
+   "ofertaCompra": "82000",
+   "contraoferta": "",
+   "valorAcordado": "",
+   "valorEscrituracion": "",
+   "formaPago": "",
+   "fechaEntrega": "",
+   "requisitosComprador": "",
+   "requisitosVendedor": "Autorización de Venta: 2 de 3 firmas (mail AndesDocs 19/12/2026).",
+   "condicionesEspeciales": "Precio de publicación USD 85.000. Valor mínimo que quieren los vendedores: USD 83.000. Oferta USD 82.000, gastos compartidos, con los 5 aires acondicionados y las cortinas incluidos.",
+   "reservaFecha": "",
+   "reservaVence": "",
+   "reservaMonto": "",
+   "refuerzos": [],
+   "boletoFecha": "",
+   "escrituraFecha": "",
+   "dominioPedido": false,
+   "dominioFecha": "",
+   "dominioRecibido": false,
+   "inhibicionPedido": false,
+   "inhibicionFecha": "",
+   "inhibicionRecibido": false,
+   "seguimiento": [
+    {
+     "fecha": "2026-12-20",
+     "parte": "sistema",
+     "nota": "Operación nueva. Publicada en USD 85.000; los vendedores piden mínimo USD 83.000. Oferta USD 82.000 gastos compartidos, que dejen los 5 aires acondicionados y las cortinas. Contraoferta sin definir. Autorización de Venta con 2 de 3 firmas (AndesDocs, 19/12)."
+    }
+   ],
+   "updatedAt": "2026-12-20T16:00:00.000Z"
   }
  ],
- "updatedAt": "2026-12-12T12:00:00.000Z",
+ "updatedAt": "2026-12-20T16:00:00.000Z",
  "_nota": "Este archivo lo mantiene Claude a partir de tus audios; el navegador lo lee al abrir la página.",
  "equipo": [
   "Santiago",
