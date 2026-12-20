@@ -326,6 +326,14 @@ body{font-family:var(--bf);background:#DEDAD5;min-height:100vh;color:var(--dk);}
 #xl-res h3{font-size:15px;margin-bottom:10px;}
 #xl-res ul{font-size:12.5px;line-height:1.6;padding-left:18px;margin-bottom:12px;color:var(--md);max-height:40vh;overflow:auto;}
 #xl-res p{font-size:11.5px;color:var(--gy);line-height:1.45;margin-bottom:14px;}
+#pub-res{position:fixed;inset:0;background:rgba(28,28,28,0.55);z-index:150;display:none;align-items:center;justify-content:center;padding:16px;}
+#pub-res.open{display:flex;}
+#pub-res .box{background:var(--wh);border-radius:14px;max-width:460px;width:100%;padding:20px;max-height:90vh;overflow:auto;}
+#pub-res h3{font-size:15px;margin-bottom:8px;}
+#pub-res p,#pub-res ol{font-size:12px;color:var(--md);line-height:1.5;margin-bottom:10px;}
+#pub-res ol{padding-left:18px;}
+#pub-res input{width:100%;padding:9px;border:1px solid #ccc;border-radius:8px;font-size:13px;margin-bottom:10px;}
+#pub-res .row{display:flex;gap:8px;margin-top:6px;}
 </style>
 </head>
 <body>
@@ -339,6 +347,7 @@ body{font-family:var(--bf);background:#DEDAD5;min-height:100vh;color:var(--dk);}
   <div class="h-actions">
     <button class="hbtn primary" onclick="exportExcel()" title="Descargar todas las operaciones en Excel">⬇ Excel</button>
     <button class="hbtn primary" onclick="importExcel()" title="Cargar el Excel actualizado en la reunión">⬆ Excel</button>
+    <button class="hbtn primary" onclick="publicar()" title="Publicar los cambios online para todos">☁ Publicar</button>
     <button class="hbtn" onclick="copyJSON()" title="Copiar datos para pasárselos a Claude">Copiar JSON</button>
     <button class="hbtn" onclick="importJSON()">Importar JSON</button>
   </div>
@@ -348,6 +357,8 @@ body{font-family:var(--bf);background:#DEDAD5;min-height:100vh;color:var(--dk);}
 <div id="sheet" onclick="if(event.target===this)this.classList.remove('open')"><div class="sh"><div class="grab"></div>
   <button class="it" onclick="shClose();exportExcel()"><span>⬇</span><div>Bajar Excel<small>Todas las operaciones del equipo, para la reunión</small></div></button>
   <button class="it" onclick="shClose();importExcel()"><span>⬆</span><div>Subir Excel<small>Cargar el Excel actualizado en el tablero</small></div></button>
+  <button class="it" onclick="shClose();publicar()"><span>☁</span><div>Publicar<small>Subir los cambios online para todos</small></div></button>
+  <button class="it" onclick="shClose();openPub()"><span>🔑</span><div>Clave de GitHub<small>Cargar o borrar la clave de publicación</small></div></button>
   <button class="it" onclick="shClose();copyJSON()"><span>⧉</span><div>Copiar JSON<small>Para pasárselo a Claude</small></div></button>
   <button class="it" onclick="shClose();importJSON()"><span>↺</span><div>Importar JSON</div></button>
 </div></div>
@@ -404,7 +415,21 @@ body{font-family:var(--bf);background:#DEDAD5;min-height:100vh;color:var(--dk);}
 
 <input type="file" id="file-in" accept=".json" style="display:none">
 <input type="file" id="xl-in" accept=".xlsx,.xls,.csv" style="display:none">
-<div id="xl-res" onclick="if(event.target===this)this.classList.remove('open')"><div class="box"><h3 id="xl-h"></h3><ul id="xl-ul"></ul><p>Los cambios ya se ven en <b>este</b> navegador. Para que queden online para todos: mandale el mismo Excel a Claude (o tocá <b>Copiar JSON</b> y pegáselo) y lo sube al tablero.</p><button class="mbtn save" style="width:100%" onclick="document.getElementById('xl-res').classList.remove('open')">Listo</button></div></div>
+<div id="xl-res" onclick="if(event.target===this)this.classList.remove('open')"><div class="box"><h3 id="xl-h"></h3><ul id="xl-ul"></ul><p>Los cambios ya se ven en <b>este</b> navegador. Para que queden online para todos: tocá <b>☁ Publicar</b> (o mandale el mismo Excel a Claude).</p><button class="mbtn save" style="width:100%" onclick="document.getElementById('xl-res').classList.remove('open')">Listo</button></div></div>
+<div id="pub-res" onclick="if(event.target===this)closePub()"><div class="box">
+  <h3>Clave de GitHub para publicar</h3>
+  <p>Se guarda <b>solo en este navegador</b>. No se sube al repo ni se comparte. Cada persona/dispositivo que publique carga la suya.</p>
+  <ol>
+    <li>En GitHub: Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+    <li><b>Repository access</b>: Only select repositories → <b>Tablero-Negociaciones</b>.</li>
+    <li><b>Permissions → Repository → Contents: Read and write</b>. Nada más. Poné vencimiento (ej. 90 días).</li>
+    <li>Copiá el token (empieza con github_pat_) y pegalo acá.</li>
+  </ol>
+  <input id="pub-tok" type="password" placeholder="github_pat_..." autocomplete="off">
+  <div id="pub-st" style="font-size:12px;margin-bottom:8px"></div>
+  <div class="row"><button class="mbtn save" style="flex:1" onclick="saveTok()">Guardar clave</button><button class="mbtn" style="flex:1" onclick="delTok()">Borrar clave</button></div>
+  <div class="row"><button class="mbtn" style="flex:1" onclick="closePub()">Cerrar</button></div>
+</div></div>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <script>
@@ -997,6 +1022,46 @@ function procesarExcel(wb){
   document.getElementById('xl-h').textContent='Excel cargado: '+nNew+' nueva'+(nNew!==1?'s':'')+', '+nUpd+' actualizada'+(nUpd!==1?'s':'')+(nNov?', '+nNov+' novedad'+(nNov>1?'es':''):'');
   document.getElementById('xl-ul').innerHTML=log.length?log.map(l=>'<li>'+esc(l)+'</li>').join(''):'<li>No hubo cambios respecto del tablero.</li>';
   document.getElementById('xl-res').classList.add('open');
+}
+
+/* ═══════════════ PUBLICAR (escribe data.json en GitHub) ═══════════════ */
+const GH_REPO='santiagocapriglione/Tablero-Negociaciones', GH_FILE='data.json', GH_BRANCH='main', TOK_KEY='tn_gh_token';
+function getTok(){ return lsGet(TOK_KEY)||''; }
+function openPub(){ document.getElementById('pub-tok').value=''; pubSt(); document.getElementById('pub-res').classList.add('open'); }
+function closePub(){ document.getElementById('pub-res').classList.remove('open'); document.getElementById('pub-tok').value=''; }
+function pubSt(){ document.getElementById('pub-st').textContent=getTok()?'✓ Hay una clave guardada en este navegador.':'No hay clave guardada.'; }
+function saveTok(){ const v=document.getElementById('pub-tok').value.trim(); if(!/^(github_pat_|ghp_)/.test(v)){ toast('Esa clave no parece válida'); return; } try{localStorage.setItem(TOK_KEY,v);}catch(e){ toast('No se pudo guardar'); return; } document.getElementById('pub-tok').value=''; pubSt(); toast('Clave guardada ✓'); }
+function delTok(){ try{localStorage.removeItem(TOK_KEY);}catch(e){} pubSt(); toast('Clave borrada de este navegador'); }
+const b64u=s=>{ const b=new TextEncoder().encode(s); let t=''; b.forEach(c=>t+=String.fromCharCode(c)); return btoa(t); };
+const unb64u=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function ghApi(method,body){
+  const r=await fetch('https://api.github.com/repos/'+GH_REPO+'/contents/'+GH_FILE+(method==='GET'?'?ref='+GH_BRANCH+'&t='+Date.now():''),{method,cache:'no-store',
+    headers:{'Authorization':'Bearer '+getTok(),'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},body:body?JSON.stringify(body):undefined});
+  let j=null; try{ j=await r.json(); }catch(e){}
+  return {status:r.status,json:j};
+}
+let publicando=false;
+async function publicar(){
+  if(publicando) return;
+  if(!getTok()){ toast('Primero cargá tu clave de GitHub'); openPub(); return; }
+  publicando=true; toast('Publicando…');
+  try{
+    for(let intento=0;intento<4;intento++){
+      const g=await ghApi('GET');
+      if(g.status===401||g.status===403){ toast('La clave no sirve o no tiene permiso (revisá Contents: Read and write)'); return; }
+      if(g.status!==200){ toast('No pude leer data.json de GitHub ('+g.status+')'); return; }
+      const remote=JSON.parse(unb64u(g.json.content));
+      mergeDB(remote);                       // trae lo que otros publicaron (gana el updatedAt más nuevo)
+      const out=Object.assign({},remote,{props:DB.props,equipo:DB.equipo,equipoAt:DB.equipoAt,updatedAt:new Date().toISOString()});
+      const p=await ghApi('PUT',{message:'Publicar desde el tablero ('+(DB.yo||'?')+')',content:b64u(JSON.stringify(out,null,1)),sha:g.json.sha,branch:GH_BRANCH});
+      if(p.status===200||p.status===201){ persist(); render(); toast('Publicado ✓ — el celu lo ve en 1-2 min'); return; }
+      if(p.status===409||p.status===422) continue;   // alguien publicó en el medio: releer, mezclar y reintentar
+      if(p.status===401||p.status===403){ toast('Sin permiso para escribir (revisá la clave)'); return; }
+      toast('No se pudo publicar ('+p.status+')'); return;
+    }
+    toast('Otro dispositivo publicó a la vez. Probá de nuevo en unos segundos.');
+  }catch(e){ console.error(e); toast('Error de red al publicar'); }
+  finally{ publicando=false; }
 }
 
 /* ═══════════════ INIT ═══════════════ */
