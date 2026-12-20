@@ -4,7 +4,7 @@
    "id": "pms0eq3kz",
    "direccion": "Avenida San Martín 2729",
    "localidad": "Florida",
-   "estado": "En negociación",
+   "estado": "Escriturada",
    "comprador": "",
    "vendedor": "",
    "telComprador": "",
@@ -35,9 +35,14 @@
      "fecha": "2026-07-25",
      "parte": "sistema",
      "nota": "Negociación cerrada en 160.000 USD (escritura por 130.000). Se tiene contacto del escribano. Pendiente: aceptación de la parte vendedora."
+    },
+    {
+     "fecha": "2026-12-20",
+     "parte": "sistema",
+     "nota": "Operación cerrada según Santiago (20/12/2026)."
     }
    ],
-   "updatedAt": "2026-07-25T13:30:47.000Z",
+   "updatedAt": "2026-12-20T16:10:00.000Z",
    "agente": "Santiago",
    "honorarios": ""
   },
@@ -45,7 +50,7 @@
    "id": "pmr8a4n6a",
    "direccion": "Fitz Roy 2210",
    "localidad": "CABA",
-   "estado": "En negociación",
+   "estado": "Escriturada",
    "comprador": "Matías Climent",
    "vendedor": "Federico Tobler",
    "telComprador": "",
@@ -101,9 +106,14 @@
      "fecha": "2026-07-25",
      "parte": "vendedor",
      "nota": "Federico Tobler regresa el 20 de agosto. Idealmente, la firma sería la última semana de agosto (25-29/08). Estará unos días antes por aquí y traerá consigo la escritura."
+    },
+    {
+     "fecha": "2026-12-20",
+     "parte": "sistema",
+     "nota": "Operación cerrada según Santiago (20/12/2026)."
     }
    ],
-   "updatedAt": "2026-07-25T13:28:21.000Z",
+   "updatedAt": "2026-12-20T16:10:00.000Z",
    "agente": "Santiago",
    "honorarios": ""
   },
@@ -111,7 +121,7 @@
    "id": "pmr8a3j9i",
    "direccion": "Loyola 440, 7° B",
    "localidad": "CABA",
-   "estado": "En negociación",
+   "estado": "Escriturada",
    "comprador": "Natalia Rocheti",
    "vendedor": "",
    "telComprador": "",
@@ -157,9 +167,14 @@
      "fecha": "2026-07-25",
      "parte": "vendedor",
      "nota": "No está disponible el presidente de la sociedad (quien firma la escritura). Recién se puede escriturar el 10 de septiembre."
+    },
+    {
+     "fecha": "2026-12-20",
+     "parte": "sistema",
+     "nota": "Operación cerrada según Santiago (20/12/2026)."
     }
    ],
-   "updatedAt": "2026-07-25T13:29:40.000Z",
+   "updatedAt": "2026-12-20T16:10:00.000Z",
    "agente": "Santiago",
    "honorarios": ""
   },
@@ -167,7 +182,7 @@
    "id": "pmr88fxjq",
    "direccion": "Aristóbulo del Valle 2280",
    "localidad": "Florida",
-   "estado": "En negociación",
+   "estado": "Escriturada",
    "comprador": "Sabina Laura Gorini",
    "vendedor": "María Paula Rizo",
    "telComprador": "",
@@ -254,9 +269,14 @@
      "fecha": "2026-07-28",
      "parte": "sistema",
      "nota": "Prioridad: conseguir el refuerzo de esta operación. Se envió a la escribana el título y los comprobantes de impuestos y servicios para que vaya arrancando el trámite."
+    },
+    {
+     "fecha": "2026-12-20",
+     "parte": "sistema",
+     "nota": "Operación cerrada según Santiago (20/12/2026)."
     }
    ],
-   "updatedAt": "2026-07-28T16:30:00.000Z",
+   "updatedAt": "2026-12-20T16:10:00.000Z",
    "agente": "Santiago",
    "honorarios": ""
   },
@@ -264,7 +284,7 @@
    "id": "pmrck6q34",
    "direccion": "Aras del Malacate",
    "localidad": "Exaltación de la Cruz",
-   "estado": "En negociación",
+   "estado": "Caída",
    "comprador": "",
    "vendedor": "Silvia Dale Sandro",
    "telComprador": "",
@@ -295,9 +315,14 @@
      "fecha": "2026-07-08",
      "parte": "sistema",
      "nota": "Nueva negociación: casa en Aras del Malacate, Exaltación de la Cruz. Vendedora Silvia Dale Sandro. Publicada en USD 450.000. Hubo una visita muy positiva, el interesado está evaluando. Puntos clave: (1) tiene un contrato de alquiler vigente hasta noviembre, que se puede rescindir; (2) los planos ya están ingresados en la Municipalidad de Exaltación de la Cruz, falta que terminen el trámite de regularización, pero está en curso; (3) falta la cédula catastral / estado parcelario a nivel provincia; (4) a priori podría escriturarse bajo porque el valor inmobiliario de referencia del lote sería bajo, pero hay que volver a chequearlo."
+    },
+    {
+     "fecha": "2026-12-20",
+     "parte": "sistema",
+     "nota": "Operación caída según Santiago (20/12/2026)."
     }
    ],
-   "updatedAt": "2026-07-08T20:57:30.000Z",
+   "updatedAt": "2026-12-20T16:10:00.000Z",
    "agente": "Santiago",
    "honorarios": ""
   },
@@ -305,7 +330,7 @@
    "id": "pmrf6exsk",
    "direccion": "San Martín 2729",
    "localidad": "Florida",
-   "estado": "En negociación",
+   "estado": "Escriturada",
    "comprador": "Alfredo Fintti",
    "vendedor": "",
    "telComprador": "",
@@ -346,9 +371,14 @@
      "fecha": "2026-07-16",
      "parte": "comprador",
      "nota": "Nueva oferta: USD 160.000. El comprador paga comisión de USD 6.000 (IVA incluido), debe hacerse constar en la oferta. Escritura por 110.000 (se transfiere) y el resto (50.000) se entrega en mano."
+    },
+    {
+     "fecha": "2026-12-20",
+     "parte": "sistema",
+     "nota": "Operación cerrada según Santiago (20/12/2026). Entrada duplicada de Av. San Martín 2729; se conserva sin borrar."
     }
    ],
-   "updatedAt": "2026-07-16T00:00:00.000Z",
+   "updatedAt": "2026-12-20T16:10:00.000Z",
    "agente": "Santiago",
    "honorarios": ""
   },
@@ -356,7 +386,7 @@
    "id": "pmrnzo6kz",
    "direccion": "Agustín Álvarez 1275",
    "localidad": "Vicente López",
-   "estado": "Refuerzo",
+   "estado": "Escriturada",
    "comprador": "Silvina Merdeza",
    "vendedor": "Emilio Castaño y Victoria Blanco",
    "telComprador": "",
@@ -403,9 +433,14 @@
      "fecha": "2026-07-16",
      "parte": "sistema",
      "nota": "El escribano pidió la documentación para avanzar con el trámite (hay que volver a reclamársela a los propietarios): título de propiedad original, comprobantes de impuestos (AGIP y AySA), fotocopia de DNI de todos los intervinientes, últimos dos servicios abonados, ficha de datos electrónica completada por todos, plano de mensura si es requerido y, si es PH, reglamento de copropiedad y comprobante de expensas con datos del administrador."
+    },
+    {
+     "fecha": "2026-12-20",
+     "parte": "sistema",
+     "nota": "Operación cerrada según Santiago (20/12/2026)."
     }
    ],
-   "updatedAt": "2026-07-16T13:00:00.000Z",
+   "updatedAt": "2026-12-20T16:10:00.000Z",
    "agente": "Santiago",
    "honorarios": ""
   },
@@ -413,7 +448,7 @@
    "id": "pn4y2q7v1",
    "direccion": "Avenida Cabildo 4667",
    "localidad": "CABA (Núñez)",
-   "estado": "Refuerzo",
+   "estado": "Escriturada",
    "comprador": "Guillermo Calcaño",
    "vendedor": "Nahuel Alio",
    "telComprador": "",
@@ -465,9 +500,14 @@
      "fecha": "2026-08-05",
      "parte": "sistema",
      "nota": "Pendiente: definir el valor de la cesión del boleto de Altos de Núñez (se escrituraría en torno a 150.000-155.000 USD) y calcular los costos de esa cesión."
+    },
+    {
+     "fecha": "2026-12-20",
+     "parte": "sistema",
+     "nota": "Operación cerrada según Santiago (20/12/2026)."
     }
    ],
-   "updatedAt": "2026-08-05T12:00:00.000Z",
+   "updatedAt": "2026-12-20T16:10:00.000Z",
    "agente": "Santiago",
    "honorarios": ""
   },
@@ -644,7 +684,7 @@
    "updatedAt": "2026-12-20T16:00:00.000Z"
   }
  ],
- "updatedAt": "2026-12-20T16:00:00.000Z",
+ "updatedAt": "2026-12-20T16:10:00.000Z",
  "_nota": "Este archivo lo mantiene Claude a partir de tus audios; el navegador lo lee al abrir la página.",
  "equipo": [
   "Santiago",
