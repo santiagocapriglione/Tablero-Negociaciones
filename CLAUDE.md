@@ -31,7 +31,7 @@ App estática (index.html + data.json) hosteada en GitHub Pages:
 - La app baja `Operaciones_Houghton_<fecha>.xlsx` (hojas Operaciones, Resumen por agente, Seguimiento, Instrucciones) y lo vuelve a subir con "⬆ Excel". En el repo queda `operaciones.xlsx` como copia de referencia.
 - Columna `ID` une cada fila con `data.json` (si viene vacía y no coincide la dirección → operación nueva). Columnas "solo lectura" se ignoran.
 - Columna `NOVEDAD REUNIÓN` → agregar a `seguimiento` `{fecha: hoy, parte: "sistema", nota: "Reunión de equipo: …"}`.
-- Cuando Santiago mande el Excel: aplicar los cambios a `data.json` con esa misma lógica (fechas dd/mm/aaaa → YYYY-MM-DD; Dominio/Inhibición: No pedido / Pedido / Recibido), actualizar `updatedAt`, regenerar `operaciones.xlsx`, commitear y pushear. Resumirle qué cambió por agente y los vencimientos ≤7 días.
+- Cuando Santiago mande el Excel: aplicar los cambios a `data.json` con esa misma lógica (fechas dd/mm/aaaa → YYYY-MM-DD; Dominio/Inhibición/Cédula catastral/Planos: No pedido / Pedido / Recibido; columnas COMENTARIOS y Otra documentación son campos editables), actualizar `updatedAt`, regenerar `operaciones.xlsx`, commitear y pushear. Resumirle qué cambió por agente y los vencimientos ≤7 días.
 
 ## Verificación de documentos en Dropbox
 
@@ -64,6 +64,9 @@ Cuando pida análisis: usar el histórico de `seguimiento` + valores de todas la
  "boletoFecha": "", "escrituraFecha": "",
  "dominioPedido": false, "dominioFecha": "", "dominioRecibido": false,
  "inhibicionPedido": false, "inhibicionFecha": "", "inhibicionRecibido": false,
+ "cedulaPedido": false, "cedulaFecha": "", "cedulaRecibido": false,
+ "planosPedido": false, "planosFecha": "", "planosRecibido": false,
+ "docsOtros": "", "comentarios": "",
  "seguimiento": [{ "fecha": "", "parte": "comprador|vendedor|sistema", "nota": "" }],
  "updatedAt": "ISO"
 }

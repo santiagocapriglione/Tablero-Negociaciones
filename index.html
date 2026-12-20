@@ -457,7 +457,7 @@ const fmtK=v=>{ v=Number(v)||0; if(v>=1e6)return 'USD '+(v/1e6).toFixed(v>=1e7?0
 function normDB(){
   if(!Array.isArray(DB.equipo)||!DB.equipo.length) DB.equipo=EQUIPO_DEF.slice();
   if(!DB.yo) DB.yo='Santiago';
-  DB.props.forEach(p=>{ if(!p.agente) p.agente=DB.yo; if(p.honorarios==null) p.honorarios=''; });
+  DB.props.forEach(p=>{ if(!p.agente) p.agente=DB.yo; if(p.honorarios==null) p.honorarios=''; ['cedula','planos'].forEach(k=>{ if(p[k+'Pedido']==null)p[k+'Pedido']=false; if(p[k+'Recibido']==null)p[k+'Recibido']=false; if(p[k+'Fecha']==null)p[k+'Fecha']=''; }); if(p.docsOtros==null)p.docsOtros=''; if(p.comentarios==null)p.comentarios=''; });
   DB.props.forEach(p=>{ if(p.agente && !DB.equipo.includes(p.agente)) DB.equipo.push(p.agente); });
 }
 function scope(){ return tab==='mias' ? DB.props.filter(p=>p.agente===DB.yo) : DB.props.filter(p=>filtAgente==='__todos__'||p.agente===filtAgente); }
@@ -481,6 +481,9 @@ function nuevaProp(agente){
     boletoFecha:'',escrituraFecha:'',
     dominioPedido:false,dominioFecha:'',dominioRecibido:false,
     inhibicionPedido:false,inhibicionFecha:'',inhibicionRecibido:false,
+    cedulaPedido:false,cedulaFecha:'',cedulaRecibido:false,
+    planosPedido:false,planosFecha:'',planosRecibido:false,
+    docsOtros:'',comentarios:'',
     seguimiento:[], // {fecha, parte:'comprador'|'vendedor'|'sistema', nota}
     updatedAt:new Date().toISOString()};
 }
@@ -790,6 +793,13 @@ function buildForm(p){
     '<label class="paid-chk"><input type="checkbox" id="e-inh-rec"'+(p.inhibicionRecibido?' checked':'')+'> Inhibición recibida</label></div>'+
     '</div></div>';
 
+  const dcRow=(k,lbl,f)=>'<div><label class="paid-chk"><input type="checkbox" id="e-'+k+'-ped"'+(p[f+'Pedido']?' checked':'')+' onchange="toggleInf(\''+k+'\')"> '+lbl+' pedida</label>'+
+    '<div class="field" style="margin-top:5px;"><label>Fecha de pedido</label><input id="e-'+k+'-f" type="date" value="'+esc(p[f+'Fecha'])+'"></div>'+
+    '<label class="paid-chk"><input type="checkbox" id="e-'+k+'-rec"'+(p[f+'Recibido']?' checked':'')+'> '+lbl+' recibida</label></div>';
+  h+='<div class="msec"><div class="slbl">Cédula catastral, planos y otra documentación</div><div class="fr2">'+dcRow('ced','Cédula catastral','cedula')+dcRow('pla','Planos','planos')+'</div>'+
+    TA('e-docs','Otra documentación (qué falta, qué llegó)',p.docsOtros,'Ej: ABL al día, certificado de deuda, final de obra…')+
+    TA('e-com','Comentarios',p.comentarios,'Comentarios generales de la operación')+'</div>';
+
   const dp=docsPath(p);
   h+='<div class="msec"><div class="slbl">Documentación en Dropbox</div>'+
     '<div class="docs-path" onclick="copyTxt(this.textContent)" title="Tocar para copiar">'+esc(dp)+'</div>'+
@@ -832,6 +842,9 @@ function readForm(p){
   p.fechaEntrega=g('e-fe'); p.boletoFecha=g('e-bf'); p.escrituraFecha=g('e-ef');
   p.dominioPedido=document.getElementById('e-dom-ped').checked; p.dominioFecha=g('e-dom-f'); p.dominioRecibido=document.getElementById('e-dom-rec').checked;
   p.inhibicionPedido=document.getElementById('e-inh-ped').checked; p.inhibicionFecha=g('e-inh-f'); p.inhibicionRecibido=document.getElementById('e-inh-rec').checked;
+  p.cedulaPedido=document.getElementById('e-ced-ped').checked; p.cedulaFecha=g('e-ced-f'); p.cedulaRecibido=document.getElementById('e-ced-rec').checked;
+  p.planosPedido=document.getElementById('e-pla-ped').checked; p.planosFecha=g('e-pla-f'); p.planosRecibido=document.getElementById('e-pla-rec').checked;
+  p.docsOtros=g('e-docs'); p.comentarios=g('e-com');
   p.refuerzos=[...document.querySelectorAll('#ref-list .ref-row')].map(row=>({
     fecha:row.querySelector('.rf-f').value, monto:row.querySelector('.rf-m').value, pagado:row.querySelector('.rf-p').checked
   })).filter(r=>r.fecha||r.monto);
@@ -893,7 +906,9 @@ const XCOLS=[
  ['reservaFecha','Reserva firma','d'],['reservaVence','Reserva vence','d'],['reservaMonto','Reserva USD','m'],
  ['_refuerzos','Refuerzos (solo lectura)','r'],
  ['boletoFecha','Fecha boleto','d'],['escrituraFecha','Fecha escritura','d'],['fechaEntrega','Fecha entrega','d'],
- ['_dominio','Dominio','i'],['_inhibicion','Inhibición','i'],
+ ['dominioFecha','Dominio: fecha pedido','d'],['_dominio','Dominio','i'],['inhibicionFecha','Inhibición: fecha pedido','d'],['_inhibicion','Inhibición','i'],
+ ['cedulaFecha','Cédula catastral: fecha pedido','d'],['_cedula','Cédula catastral','i'],['planosFecha','Planos: fecha pedido','d'],['_planos','Planos','i'],
+ ['docsOtros','Otra documentación','t'],['comentarios','COMENTARIOS','t'],
  ['requisitosComprador','Requisitos comprador','t'],['requisitosVendedor','Requisitos vendedor','t'],['condicionesEspeciales','Condiciones especiales','t'],
  ['_ultima','Última novedad (solo lectura)','r'],
  ['_novedad','NOVEDAD REUNIÓN (escribí acá)','n']
@@ -910,6 +925,8 @@ function exportExcel(){
       if(k==='_refuerzos') return (p.refuerzos||[]).map(r=>dmy(r.fecha)+' USD '+(r.monto||'?')+(r.pagado?' ✓':'')).join(' | ');
       if(k==='_dominio') return infTxt(p.dominioPedido,p.dominioRecibido);
       if(k==='_inhibicion') return infTxt(p.inhibicionPedido,p.inhibicionRecibido);
+      if(k==='_cedula') return infTxt(p.cedulaPedido,p.cedulaRecibido);
+      if(k==='_planos') return infTxt(p.planosPedido,p.planosRecibido);
       if(k==='_ultima'){ const s=(p.seguimiento||[]).slice(-1)[0]; return s?dmy(s.fecha)+' — '+s.nota:''; }
       if(k==='_novedad') return '';
       if(t==='m') return p[k]===''||p[k]==null?'':Number(p[k]);
@@ -919,7 +936,7 @@ function exportExcel(){
   });
   const wb=XLSX.utils.book_new();
   const ws=XLSX.utils.aoa_to_sheet(rows);
-  ws['!cols']=XCOLS.map(([k,h,t])=>({wch: k==='id'?11 : t==='m'?14 : t==='d'?12 : (k==='_novedad'||k==='_ultima'||/requisitos|condiciones|formaPago/.test(k))?40 : Math.max(12,h.length+2)}));
+  ws['!cols']=XCOLS.map(([k,h,t])=>({wch: k==='id'?11 : t==='m'?14 : t==='d'?12 : (k==='_novedad'||k==='_ultima'||/requisitos|condiciones|formaPago|docsOtros|comentarios/.test(k))?40 : Math.max(12,h.length+2)}));
   ws['!autofilter']={ref:'A1:'+XLSX.utils.encode_col(XCOLS.length-1)+rows.length};
   ws['!freeze']={xSplit:3,ySplit:1};
   XCOLS.forEach(([,,t],ci)=>{ if(t==='m') for(let r=1;r<rows.length;r++){ const a=XLSX.utils.encode_cell({r,c:ci}); if(ws[a]&&ws[a].t==='n') ws[a].z='#,##0'; } });
@@ -941,7 +958,7 @@ function exportExcel(){
     ['2. Lo nuevo que se habló en la reunión va en la columna "NOVEDAD REUNIÓN": queda registrado en el seguimiento con la fecha de hoy.'],
     ['3. Operación nueva: agregá una fila al final y dejá la columna ID vacía.'],
     ['4. No cambies la columna ID (es la que une cada fila con el tablero). Las columnas "solo lectura" se ignoran al subir.'],
-    ['5. Estados válidos: '+ESTADOS.join(' · ')+'   ·   Dominio/Inhibición: No pedido · Pedido · Recibido'],
+    ['5. Estados válidos: '+ESTADOS.join(' · ')+'   ·   Dominio / Inhibición / Cédula catastral / Planos: No pedido · Pedido · Recibido'],
     ['6. Fechas en formato dd/mm/aaaa. Montos en USD, solo números.'],
     ['7. En el tablero: botón "⬆ Excel" y elegís este archivo. Para que quede online para todos, mandáselo también a Claude.']];
   const ws4=XLSX.utils.aoa_to_sheet(ins); ws4['!cols']=[{wch:120}];
@@ -1004,7 +1021,7 @@ function procesarExcel(wb){
       if(t==='m') nv=xlMonto(v);
       else if(t==='d') nv=xlDate(v);
       else if(t==='i'){ const x=String(v).toLowerCase(); const rec=/recib/.test(x), ped=rec||(/pedid|s[ií]/.test(x)&&!/\bno\b/.test(x));
-        const pk=k==='_dominio'?'dominio':'inhibicion';
+        const pk=k.slice(1);
         if(!!p[pk+'Pedido']!==ped||!!p[pk+'Recibido']!==rec){ if(!esNueva)cambios.push(h); p[pk+'Pedido']=ped; p[pk+'Recibido']=rec; if(ped&&!p[pk+'Fecha'])p[pk+'Fecha']=hoy(); }
         return; }
       else if(k==='estado'){ nv=normEstado(v); if(!nv) return; }
